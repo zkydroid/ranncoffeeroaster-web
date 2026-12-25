@@ -178,4 +178,42 @@ document.addEventListener('DOMContentLoaded', () => {
 
     });
 
+    // ==========================================
+    // ORDER FORM (WHATSAPP)
+    // ==========================================
+
+    const orderForm = document.getElementById('order-form-element');
+
+    if (orderForm) {
+
+        orderForm.addEventListener('submit', (event) => {
+
+            event.preventDefault();
+
+            const name = document.getElementById('order-name').value.trim();
+            const product = document.getElementById('order-product').value;
+            const size = document.getElementById('order-size').value;
+            const qty = document.getElementById('order-qty').value;
+            const note = document.getElementById('order-note').value.trim();
+
+            const lines = [
+                `Halo Rann Coffee Roasters, saya ${name} ingin memesan:`,
+                `- Produk: ${product}`,
+                `- Ukuran: ${size}`,
+                `- Jumlah: ${qty}`,
+            ];
+
+            if (note) {
+                lines.push(`- Catatan: ${note}`);
+            }
+
+            const url = 'https://wa.me/6287856112999?text='
+                + encodeURIComponent(lines.join('\n'));
+
+            window.open(url, '_blank');
+
+        });
+
+    }
+
 });

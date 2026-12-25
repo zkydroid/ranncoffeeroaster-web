@@ -30,13 +30,13 @@
                 >
 
                     <div
-                        class="flex h-12 w-12 items-center justify-center rounded-full bg-[#b4734a]"
+                        class="flex h-12 w-12 items-center justify-center overflow-hidden rounded-full bg-[#b4734a]"
                     >
-                        <span
-                            class="font-display text-xl font-semibold"
+                        <img
+                            src="{{ asset('favicon.svg') }}"
+                            alt="Logo Rann Coffee Roasters"
+                            class="h-full w-full object-cover"
                         >
-                            R
-                        </span>
                     </div>
 
                     <div>

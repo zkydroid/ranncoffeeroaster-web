@@ -1940,8 +1940,190 @@
 </section>
 
 {{-- =====================================================
-     BRAND STATEMENT
+     ORDER FORM
 ===================================================== --}}
+{{-- =====================================================
+     ORDER FORM
+==================================================== --}}
+<section
+    id="order-form"
+    class="scroll-mt-28 bg-[#f7f2ea] py-24 sm:py-32"
+>
+
+    <div
+        class="mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-[.85fr_1.15fr] lg:px-8"
+    >
+
+        {{-- LEFT --}}
+        <div>
+
+            <span
+                class="text-xs font-bold uppercase tracking-[.26em] text-[#a66c46]"
+            >
+                Order via WhatsApp
+            </span>
+
+            <h2
+                class="font-display mt-5 text-4xl font-semibold leading-[1.1] text-[#30221b] sm:text-5xl"
+            >
+                Pesan kopi favoritmu,
+                <span class="italic text-[#a66b46]">
+                    tanpa ribet.
+                </span>
+            </h2>
+
+            <p class="mt-6 max-w-md leading-8 text-[#786960]">
+                Isi form singkat ini, lalu pesanmu kami teruskan ke
+                WhatsApp dalam bentuk yang sudah rapi — tinggal kirim.
+            </p>
+
+            <div class="mt-9 space-y-5">
+
+                @foreach([
+                    ['01', 'Isi nama, produk, ukuran dan jumlah.'],
+                    ['02', 'Klik tombol pesan — WhatsApp terbuka dengan pesan yang sudah terisi.'],
+                    ['03', 'Selesaikan dan kirim pesan di WhatsApp.'],
+                ] as $step)
+
+                    <div class="flex items-center gap-4">
+
+                        <span
+                            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#30221b] text-[10px] font-bold text-white"
+                        >
+                            {{ $step[0] }}
+                        </span>
+
+                        <p class="text-sm text-[#5f4f45]">
+                            {{ $step[1] }}
+                        </p>
+
+                    </div>
+
+                @endforeach
+
+            </div>
+
+            <p class="mt-9 text-xs leading-6 text-[#a08e82]">
+                Espresso bar buka setiap hari 11.00–23.00 WITA di Parepare.
+                Untuk kebutuhan bisnis, lihat
+                <a href="#wholesale" class="font-bold text-[#8f5a3b] underline-offset-4 hover:underline">program wholesale</a>.
+            </p>
+
+        </div>
+
+        {{-- FORM --}}
+        <form
+            id="order-form-element"
+            class="rounded-[2rem] border border-[#eadfd5] bg-white p-7 shadow-[0_25px_60px_rgba(78,51,34,0.10)] sm:p-9"
+        >
+
+            <div>
+                <label for="order-name" class="text-[11px] font-bold uppercase tracking-[.15em] text-[#9a7a65]">
+                    Nama
+                </label>
+                <input
+                    id="order-name"
+                    type="text"
+                    required
+                    placeholder="Nama kamu"
+                    class="mt-2 w-full rounded-2xl border border-[#e0d2c4] bg-[#fffaf4] px-4 py-3.5 text-sm text-[#3b2b23] outline-none transition focus:border-[#b97850] focus:bg-white"
+                >
+            </div>
+
+            <div class="mt-5">
+                <label for="order-product" class="text-[11px] font-bold uppercase tracking-[.15em] text-[#9a7a65]">
+                    Produk / Minuman
+                </label>
+                <select
+                    id="order-product"
+                    required
+                    class="mt-2 w-full rounded-2xl border border-[#e0d2c4] bg-[#fffaf4] px-4 py-3.5 text-sm text-[#3b2b23] outline-none transition focus:border-[#b97850] focus:bg-white"
+                >
+                    <option value="" disabled selected>Pilih produk…</option>
+
+                    <optgroup label="Roasted Beans">
+                        @foreach($products as $product)
+                            <option value="{{ $product['name'] }}">
+                                {{ $product['name'] }} — {{ $product['price'] ?? 'harga via WhatsApp' }}
+                            </option>
+                        @endforeach
+                    </optgroup>
+
+                    <optgroup label="Espresso Bar">
+                        @foreach($drinks as $drink)
+                            <option value="{{ $drink['name'] }} (Espresso Bar)">
+                                {{ $drink['name'] }}
+                            </option>
+                        @endforeach
+                    </optgroup>
+                </select>
+            </div>
+
+            <div class="mt-5 grid gap-5 sm:grid-cols-2">
+
+                <div>
+                    <label for="order-size" class="text-[11px] font-bold uppercase tracking-[.15em] text-[#9a7a65]">
+                        Ukuran (untuk beans)
+                    </label>
+                    <select
+                        id="order-size"
+                        class="mt-2 w-full rounded-2xl border border-[#e0d2c4] bg-[#fffaf4] px-4 py-3.5 text-sm text-[#3b2b23] outline-none transition focus:border-[#b97850] focus:bg-white"
+                    >
+                        <option>200g</option>
+                        <option>500g</option>
+                        <option>1kg</option>
+                        <option selected>Tanpa ukuran</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="order-qty" class="text-[11px] font-bold uppercase tracking-[.15em] text-[#9a7a65]">
+                        Jumlah
+                    </label>
+                    <input
+                        id="order-qty"
+                        type="number"
+                        min="1"
+                        value="1"
+                        required
+                        class="mt-2 w-full rounded-2xl border border-[#e0d2c4] bg-[#fffaf4] px-4 py-3.5 text-sm text-[#3b2b23] outline-none transition focus:border-[#b97850] focus:bg-white"
+                    >
+                </div>
+
+            </div>
+
+            <div class="mt-5">
+                <label for="order-note" class="text-[11px] font-bold uppercase tracking-[.15em] text-[#9a7a65]">
+                    Catatan (opsional)
+                </label>
+                <textarea
+                    id="order-note"
+                    rows="3"
+                    placeholder="Catatan, alamat pengiriman, dsb."
+                    class="mt-2 w-full resize-none rounded-2xl border border-[#e0d2c4] bg-[#fffaf4] px-4 py-3.5 text-sm text-[#3b2b23] outline-none transition focus:border-[#b97850] focus:bg-white"
+                ></textarea>
+            </div>
+
+            <button
+                type="submit"
+                class="group mt-7 flex w-full items-center justify-between rounded-full bg-[#30221b] px-6 py-4 text-sm font-semibold text-white transition hover:bg-[#9a6241]"
+            >
+                Pesan via WhatsApp
+
+                <span class="transition-transform group-hover:translate-x-1">↗</span>
+            </button>
+
+            <p class="mt-4 text-center text-[10px] uppercase tracking-[.15em] text-[#a18f84]">
+                Kamu akan diarahkan ke WhatsApp Rann Coffee Roasters
+            </p>
+
+        </form>
+
+    </div>
+
+</section>
+
+{{-- BRAND STATEMENT --}}
 <section
     class="bg-[#fffdf9] py-24 sm:py-32"
 >
@@ -2039,11 +2221,10 @@
             >
 
                 <a
-                    href="https://wa.me/6287856112999"
-                    target="_blank"
+                    href="#order-form"
                     class="rounded-full bg-white px-8 py-4 text-sm font-bold text-[#3b281e] shadow-xl transition hover:-translate-y-1"
                 >
-                    Order via WhatsApp
+                    Isi Form Order
                 </a>
 
 

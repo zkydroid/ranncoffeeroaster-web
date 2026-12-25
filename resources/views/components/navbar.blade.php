@@ -32,9 +32,11 @@
                            group-hover:scale-105
                            group-hover:shadow-[0_8px_25px_rgba(164,103,63,0.35)]"
                 >
-                    <span class="font-display text-lg font-semibold">
-                        R
-                    </span>
+                    <img
+                        src="{{ asset('favicon.svg') }}"
+                        alt="Logo Rann Coffee Roasters"
+                        class="h-full w-full object-cover"
+                    >
 
                     <div
                         class="absolute -bottom-5 -right-5 h-12 w-12 rounded-full bg-[#f4a66e]/50 blur-xl"
@@ -339,7 +341,7 @@
 
                 {{-- Desktop CTA --}}
                 <a
-                    href="#order"
+                    href="#order-form"
                     class="group hidden items-center gap-2 rounded-full
                         bg-gradient-to-r from-[#30221b] via-[#5d3b2b] to-[#9d623f]
                         px-5 py-3
